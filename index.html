@@ -3,14 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirect WhatsApp</title>
-    <script>
-        window.location.replace(
-            "https://wa.me/6282117760006?text=Halo%20kak%20mau%20konsultasi"
-        );
-    </script>
+    <title>Menghubungkan ke WhatsApp...</title>
 </head>
 <body>
+<script>
+    const phone = "6282117760006";
+    const message = "Halo kak mau konsultasi";
+    const text = encodeURIComponent(message);
+
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isAndroid) {
+        window.location.href =
+            `intent://send?phone=${phone}&text=${text}` +
+            `#Intent;scheme=whatsapp;package=com.whatsapp;` +
+            `S.browser_fallback_url=${encodeURIComponent(
+                `https://api.whatsapp.com/send?phone=${phone}&text=${text}`
+            )};end`;
+    } else if (isIOS) {
+        window.location.href =
+            `whatsapp://send?phone=${phone}&text=${text}`;
+
+        setTimeout(() => {
+            window.location.href =
+                `https://wa.me/${phone}?text=${text}`;
+        }, 1500);
+    } else {
+        window.location.replace(
+            `https://api.whatsapp.com/send?phone=${phone}&text=${text}`
+        );
+    }
+</script>
 </body>
 </html>
- 
